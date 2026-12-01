@@ -1,8 +1,8 @@
 import { CONTACT_EMAIL } from "../../config/site";
 import { InfoDialog, InfoSection } from "../info/InfoDialog";
 
-const AUTHOR_URL = "https://twitter.com/nandovejer";
-const REPO_URL = "https://github.com/nandovejer/coac";
+const AUTHOR_URL = "https://nandomunoz.com/";
+const REPO_URL = "https://github.com/nandomunoz/coac";
 const GITHUB_PRIVACY_URL =
   "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement";
 const AEPD_URL = "https://www.aepd.es";
@@ -64,7 +64,7 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
             </>
           ) : (
             <>
-              por <a href={AUTHOR_URL}>Twitter (X)</a> o en <a href={REPO_URL}>GitHub</a>
+              por <a href={AUTHOR_URL}>nandomunoz.com</a> o en <a href={REPO_URL}>GitHub</a>
             </>
           )}{" "}
           y lo haremos lo antes posible.
@@ -105,7 +105,7 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
       <InfoSection title="Quién se encarga">
         <p>
           Esta web la hace Nando Muñoz, por su cuenta. Si tienes alguna duda, puedes escribirle por{" "}
-          <a href={AUTHOR_URL}>Twitter (X)</a>, en <a href={REPO_URL}>GitHub</a>
+          <a href={AUTHOR_URL}>nandomunoz.com</a>, en <a href={REPO_URL}>GitHub</a>
           {CONTACT_EMAIL && (
             <>
               {" "}
