@@ -541,7 +541,13 @@ export default function App({
   // el margen de partida (y suave, como todo en esta página): al montar se recoloca en seco
   // con la cabecera y el filtro reales.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    let id: string;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      // Un ancla con un «%» mal formado (URIError) no debe tumbar la app: se ignora.
+      return;
+    }
     const target = id ? document.getElementById(id) : null;
     if (!target) return;
     const frame = requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
