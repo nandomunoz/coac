@@ -5,6 +5,7 @@ import type { useProgramme } from "./useProgramme";
 const loadPrint = () => import("../dialogs/print/PrintSchedule");
 const loadAbout = () => import("../dialogs/about/AboutDialog");
 const loadPrivacy = () => import("../dialogs/privacy/PrivacyDialog");
+const loadFavorites = () => import("../dialogs/favorites/FavoritesDialog");
 
 export const HOME_URL = import.meta.env.BASE_URL;
 
@@ -29,16 +30,18 @@ export const afterPaint = (callback: () => void) =>
 /**
  * Lo que necesita la app y no depende del aspecto: volver a la
  * portada, ir a la agrupación en directo y abrir los modales de imprimir,
- * «Quiénes somos» y privacidad. Los modales los pinta `<AppDialogs>`.
+ * favoritas, «Quiénes somos» y privacidad. Los modales los pinta `<AppDialogs>`.
  */
 export function useShell(p: ReturnType<typeof useProgramme>) {
   const [printOpen, setPrintOpen] = useState(false);
   // Con la red lenta el modal tarda en llegar: el botón avisa (aria-busy y un anillo) en vez de quedarse mudo
   const [printLoading, setPrintLoading] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
   const { privacyOpen, openPrivacy, closePrivacy } = usePrivacyRoute();
   const closePrint = useCallback(() => setPrintOpen(false), []);
   const closeAbout = useCallback(() => setAboutOpen(false), []);
+  const closeFavorites = useCallback(() => setFavoritesOpen(false), []);
 
   // Botón «Hoy y mañana» del modal de imprimir (o las dos próximas). Al abrir van todas.
   const printSoon = (() => {
@@ -61,6 +64,13 @@ export function useShell(p: ReturnType<typeof useProgramme>) {
     if (!p.live) return;
     event.preventDefault();
     const id = p.live.group.id;
+    if (document.getElementById(id)) return scrollToGroup(id);
+    p.reset();
+    afterPaint(() => scrollToGroup(id));
+  };
+
+  /** Desde las favoritas: lleva a la tarjeta; si el programa no la enseña, vuelve antes a todo el programa. */
+  const showGroup = (id: string) => {
     if (document.getElementById(id)) return scrollToGroup(id);
     p.reset();
     afterPaint(() => scrollToGroup(id));
@@ -89,6 +99,13 @@ export function useShell(p: ReturnType<typeof useProgramme>) {
       onFocus: loadAbout,
       onClick: () => setAboutOpen(true),
     },
+    /** Props del acceso «Favoritas». */
+    favoritesButton: {
+      "aria-haspopup": "dialog" as const,
+      onPointerEnter: loadFavorites,
+      onFocus: loadFavorites,
+      onClick: () => setFavoritesOpen(true),
+    },
     /** Props del enlace «Privacidad» (su `href` es `PRIVACY_HASH`). */
     privacyLink: { onPointerEnter: loadPrivacy, onFocus: loadPrivacy, onClick: openPrivacy },
     /** Estado de los modales, para `<AppDialogs>`. */
@@ -101,6 +118,13 @@ export function useShell(p: ReturnType<typeof useProgramme>) {
         onClose: closePrint,
       },
       about: { open: aboutOpen, onClose: closeAbout },
+      favorites: {
+        open: favoritesOpen,
+        sessions: p.all,
+        dayLabel: p.dayLabel,
+        onClose: closeFavorites,
+        onShowGroup: showGroup,
+      },
       privacy: { open: privacyOpen, onOpen: openPrivacy, onClose: closePrivacy },
     },
   };

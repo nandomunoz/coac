@@ -1,0 +1,309 @@
+/*
+ * Favoritas: tarjetas con los datos de cada agrupación y la cuenta atrás hasta su
+ * turno. Va dentro de `InfoDialog` (que da el panel, la cabecera y el scroll) y
+ * de .coac-app, así que usa sus tokens --coac-app-*.
+ */
+.coac-fav {
+  display: grid;
+  gap: var(--luz-space-md);
+  max-inline-size: 38rem;
+}
+
+.coac-fav:focus {
+  outline: none;
+}
+
+.coac-fav__intro,
+.coac-fav__note,
+.coac-fav__missing {
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-sm);
+  line-height: 1.25rem;
+}
+
+.coac-fav__list {
+  display: grid;
+  gap: var(--luz-space-sm);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.coac-fav__card {
+  position: relative;
+  display: grid;
+  gap: var(--luz-space-2xs);
+  padding: var(--luz-space-md) var(--luz-space-md) var(--luz-space-md) var(--luz-space-lg);
+  border: 1px solid var(--coac-app-card-edge);
+  border-radius: var(--coac-app-radius);
+  overflow: clip;
+  background: var(--coac-app-card);
+  box-shadow: var(--coac-app-shadow);
+}
+
+/* Semáforo: la misma franja que en el programa (ancha = imprescindible, estrecha = recomendada) */
+.coac-fav__item:is([data-ranking="top"], [data-ranking="ok"]) .coac-fav__card::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 0.5rem;
+  background: var(--coac-app-top);
+  content: "";
+}
+
+.coac-fav__item[data-ranking="ok"] .coac-fav__card::before {
+  inline-size: 0.3125rem;
+  background: var(--coac-app-ok);
+}
+
+/* Actuando ahora: marco rojo, como en el programa */
+.coac-fav__item[data-status="live"] .coac-fav__card {
+  border: 2px solid var(--coac-app-live-edge);
+}
+
+/* Ya actuó: en gris y sin semáforo */
+.coac-fav__item[data-status="done"] .coac-fav__card {
+  border-style: dashed;
+  border-color: var(--coac-app-edge);
+  background: var(--coac-app-done-bg);
+  box-shadow: none;
+}
+
+.coac-fav__item[data-status="done"] .coac-fav__card::before {
+  content: none;
+}
+
+.coac-fav__when {
+  display: flex;
+  gap: var(--luz-space-2xs);
+  align-items: center;
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
+}
+
+.coac-fav__when .coac-icon {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.coac-fav__day-label {
+  color: var(--coac-app-text);
+}
+
+.coac-fav__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--luz-space-2xs) var(--luz-space-xs);
+  font-size: var(--luz-text-xs);
+  line-height: 1.25rem;
+}
+
+.coac-fav__city {
+  color: var(--coac-app-muted);
+}
+
+.coac-fav__name {
+  margin: 0;
+  color: var(--coac-app-text);
+  font-family: inherit;
+  font-size: var(--luz-text-lg);
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.coac-fav__author {
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-sm);
+  line-height: 1.25rem;
+}
+
+.coac-fav__previous {
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.125rem;
+  text-transform: uppercase;
+}
+
+a.coac-fav__previous-text {
+  color: var(--coac-app-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* La cuenta atrás: cifras grandes en tinta, como la de la tarjeta de estado */
+.coac-fav__countdown {
+  display: grid;
+  gap: var(--luz-space-3xs);
+  padding-block-start: var(--luz-space-xs);
+  margin-block-start: var(--luz-space-2xs);
+  border-block-start: 1px solid var(--coac-app-line);
+}
+
+.coac-fav__countdown-label {
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+}
+
+.coac-fav__digits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--luz-space-sm);
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-sm);
+  line-height: 1.25rem;
+}
+
+.coac-fav__digit {
+  display: inline-flex;
+  gap: var(--luz-space-3xs);
+  align-items: baseline;
+}
+
+.coac-fav__digit strong {
+  color: var(--coac-app-text);
+  font-size: var(--luz-text-2xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 2rem;
+}
+
+.coac-fav__live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--luz-space-xs) var(--luz-space-sm);
+  padding-block-start: var(--luz-space-xs);
+  margin-block-start: var(--luz-space-2xs);
+  border-block-start: 1px solid var(--coac-app-line);
+}
+
+.coac-fav__live-link {
+  display: inline-flex;
+  gap: var(--luz-space-2xs);
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--coac-app-accent-text);
+  font-size: var(--luz-text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.coac-fav__live-link .coac-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.coac-fav__done {
+  justify-self: start;
+  padding: 0 var(--luz-space-xs);
+  margin-block-start: var(--luz-space-2xs);
+  border: 1px solid var(--coac-app-edge);
+  border-radius: var(--coac-app-radius);
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-xs);
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+
+.coac-fav__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--luz-space-xs);
+  margin-block-start: var(--luz-space-xs);
+}
+
+.coac-app .coac-fav__button {
+  display: inline-flex;
+  gap: var(--luz-space-2xs);
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0 var(--luz-space-md);
+  border: 1px solid var(--coac-app-primary);
+  border-radius: var(--coac-app-radius);
+  background: var(--coac-app-primary);
+  color: var(--coac-app-on-primary);
+  font-size: var(--luz-text-sm);
+  font-weight: 700;
+  transition: border-color var(--coac-dur-quick) ease;
+}
+
+.coac-app .coac-fav__button[data-quiet] {
+  border-color: var(--coac-app-edge);
+  background: var(--coac-app-card);
+  color: var(--coac-app-text);
+}
+
+.coac-app .coac-fav__button[data-quiet]:hover {
+  border-color: var(--coac-app-muted);
+}
+
+.coac-fav__button .coac-icon {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+/* La estrella de «Quitar» va rellena: es una favorita guardada */
+.coac-fav__button[data-quiet] .coac-icon path {
+  fill: var(--coac-app-primary);
+  stroke: var(--coac-app-primary);
+}
+
+.coac-fav__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--luz-space-xs);
+  padding: var(--luz-space-xl) var(--luz-space-md);
+  border: 1px dashed var(--coac-app-edge);
+  border-radius: var(--coac-app-radius);
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-base);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.coac-fav__empty .coac-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.coac-fav__empty p:first-of-type {
+  color: var(--coac-app-text);
+  font-weight: 700;
+}
+
+.coac-app .coac-fav__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--coac-app-accent-text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coac-app .coac-fav__button {
+    transition:
+      border-color var(--coac-dur-quick) ease,
+      scale var(--coac-dur-base) var(--coac-ease-spring);
+  }
+
+  .coac-app .coac-fav__button:active {
+    scale: 0.96;
+    transition-duration: var(--coac-dur-instant);
+    transition-timing-function: var(--coac-ease-press);
+  }
+}

@@ -316,7 +316,7 @@ html:has(.coac-app) body {
   }
 }
 
-/* Accesos rápidos: buscar, sesión de hoy y directo */
+/* Accesos rápidos: buscar, sesión de hoy, favoritas y directo */
 .coac-app__actions {
   display: flex;
   gap: var(--luz-space-2xs);
@@ -342,6 +342,27 @@ html:has(.coac-app) body {
 .coac-app__action .coac-icon {
   inline-size: 1.25rem;
   block-size: 1.25rem;
+}
+
+/* Cuántas favoritas hay: una ficha en la esquina del acceso, que no mueve nada al salir */
+.coac-app .coac-app__action {
+  position: relative;
+}
+
+.coac-app__action-count {
+  position: absolute;
+  inset-block-start: calc(var(--luz-space-2xs) * -1);
+  inset-inline-end: calc(var(--luz-space-2xs) * -1);
+  min-inline-size: 1.25rem;
+  padding: 0 var(--luz-space-3xs);
+  border-radius: var(--luz-radius-full);
+  background: var(--coac-app-primary);
+  color: var(--coac-app-on-primary);
+  font-size: var(--luz-text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
 }
 
 /* En móvil el nombre solo lo lee el lector de pantalla */
@@ -1372,6 +1393,49 @@ html:has(.coac-app) body {
 }
 
 /* El nombre de la agrupación manda; los autores, debajo y más discretos */
+/* La estrella de favorita, arriba a la derecha (44 px de zona táctil); lo que va
+   en su fila deja sitio para que no se monte encima */
+.coac-app .coac-app__fav {
+  position: absolute;
+  inset-block-start: var(--luz-space-2xs);
+  inset-inline-end: var(--luz-space-2xs);
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--coac-app-radius);
+  background: transparent;
+  color: var(--coac-app-muted);
+}
+
+.coac-app__fav .coac-icon {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+.coac-app .coac-app__fav[aria-pressed="true"] {
+  color: var(--coac-app-primary);
+}
+
+.coac-app__fav[aria-pressed="true"] .coac-icon path {
+  fill: currentColor;
+}
+
+.coac-app .coac-app__fav:hover {
+  border-color: var(--coac-app-edge);
+}
+
+.coac-app__fav:focus-visible {
+  outline: 3px solid var(--coac-app-focus);
+  outline-offset: -2px;
+}
+
+.coac-app__card > :is(.coac-app__badges, .coac-app__live-bar, .coac-app__name) {
+  padding-inline-end: var(--luz-space-xl);
+}
+
 .coac-app__name {
   font-size: var(--luz-text-base);
   font-weight: 700;
@@ -1895,15 +1959,15 @@ a.coac-app__previous:focus-visible::after {
     display: inline;
   }
 
-  /* Con sitio, los accesos son tres fichas con su nombre a la vista, bajo la
-     tarjeta de estado (los de la cabecera de móvil se ocultan) */
+  /* Con sitio, los accesos son cuatro fichas (dos por fila) con su nombre a la
+     vista, bajo la tarjeta de estado (los de la cabecera de móvil se ocultan) */
   .coac-app__actions[data-place="top"] {
     display: none;
   }
 
   .coac-app__actions[data-place="rail"] {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--luz-space-xs);
   }
 
@@ -1917,6 +1981,11 @@ a.coac-app__previous:focus-visible::after {
     font-weight: 600;
     line-height: 1rem;
     text-align: center;
+  }
+
+  .coac-app__action-count {
+    inset-block-start: var(--luz-space-2xs);
+    inset-inline-end: var(--luz-space-2xs);
   }
 
   .coac-app__action-label {
@@ -2082,7 +2151,8 @@ html:has(.coac-app) {
     .coac-app__arrow,
     .coac-app__chip,
     .coac-app__day,
-    .coac-app__status-brief-link
+    .coac-app__status-brief-link,
+    .coac-app__fav
   ) {
   transition:
     border-color var(--coac-dur-quick) ease,
@@ -2123,6 +2193,18 @@ html:has(.coac-app) {
       .coac-app__status-brief-link
     ):active:not(:disabled) {
     scale: 0.96;
+    transition-duration: var(--coac-dur-instant);
+    transition-timing-function: var(--coac-ease-press);
+  }
+
+  .coac-app .coac-app__fav {
+    transition:
+      border-color var(--coac-dur-quick) ease,
+      scale var(--coac-dur-base) var(--coac-ease-spring);
+  }
+
+  .coac-app .coac-app__fav:active {
+    scale: 0.88;
     transition-duration: var(--coac-dur-instant);
     transition-timing-function: var(--coac-ease-press);
   }
