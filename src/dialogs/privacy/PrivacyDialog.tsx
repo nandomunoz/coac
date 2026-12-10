@@ -37,6 +37,9 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
           </li>
           <li>Que ya has cerrado el aviso de privacidad, para no enseñártelo cada vez.</li>
           <li>
+            Las agrupaciones que guardas como favoritas con la estrella, para enseñártelas cuando vuelvas.
+          </li>
+          <li>
             Mientras tienes la pestaña abierta, que ya has visto la animación de entrada, para no repetirla.
           </li>
         </ul>
@@ -133,7 +136,7 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
           Si algún día la web cambia (por ejemplo, para contar las visitas), lo pondremos aquí antes y te
           volveremos a avisar.
         </p>
-        <p className="coac-info__note">Última actualización: 12 de noviembre de 2026.</p>
+        <p className="coac-info__note">Última actualización: 10 de diciembre de 2026.</p>
       </InfoSection>
     </InfoDialog>
   );
