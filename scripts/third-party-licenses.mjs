@@ -36,6 +36,11 @@ const parts = [
   ...packages.map((pkg) => `  - ${pkg.name} ${pkg.versions.join(", ")} — ${pkg.license}`),
 ];
 
+// Cuentas de GitHub renombradas: los paquetes ya publicados conservan la URL
+// antigua en su package.json (`@luz-ds/*` 0.3.0 dice nandovejer).
+const RENAMED = [["github.com/nandovejer/", "github.com/nandomunoz/"]];
+const homepage = (url = "") => RENAMED.reduce((text, [from, to]) => text.replaceAll(from, to), url);
+
 const missing = [];
 for (const pkg of packages) {
   const dir = pkg.paths.find((path) => existsSync(path));
@@ -45,7 +50,7 @@ for (const pkg of packages) {
     "",
     "=".repeat(78),
     `${pkg.name} ${pkg.versions.join(", ")} — ${pkg.license}`,
-    pkg.homepage ?? "",
+    homepage(pkg.homepage),
     "=".repeat(78),
     "",
     text ?? `(El paquete no incluye un archivo de licencia; licencia declarada: ${pkg.license}.)`,
