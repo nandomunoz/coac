@@ -1278,7 +1278,7 @@ export default function App({
           {/* Créditos: lo último del pie, sin pasar por debajo del botón del modo de color */}
           <p className="coac-app__footer-credits">
             Hecho con{" "}
-            <a className="coac-app__footer-link" href="https://github.com/nandomunoz/luz">
+            <a className="coac-app__footer-link" href="https://luzds.com/">
               Luz
             </a>{" "}
             por{" "}
