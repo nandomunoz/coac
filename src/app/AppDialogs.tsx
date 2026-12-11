@@ -6,15 +6,16 @@ import type { Shell } from "./useShell";
 const PrintSchedule = lazy(() => import("../dialogs/print/PrintSchedule"));
 const AboutDialog = lazy(() => import("../dialogs/about/AboutDialog"));
 const PrivacyDialog = lazy(() => import("../dialogs/privacy/PrivacyDialog"));
+const FavoritesDialog = lazy(() => import("../dialogs/favorites/FavoritesDialog"));
 
 /**
- * Modales abiertos (imprimir, «Quiénes somos», privacidad) y aviso de
+ * Modales abiertos (imprimir, favoritas, «Quiénes somos», privacidad) y aviso de
  * privacidad de la app. Heredan los tokens `--coac-app-*` (`bg`, `card`,
  * `text`, `muted`, `line`, `primary`, `on-primary`, `soft`) del elemento raíz
  * de la app: se pinta una vez, dentro de él.
  */
 export function AppDialogs({ shell }: { shell: Shell }) {
-  const { print, about, privacy } = shell.dialogs;
+  const { print, about, privacy, favorites } = shell.dialogs;
   return (
     <>
       {print.open && (
@@ -24,6 +25,16 @@ export function AppDialogs({ shell }: { shell: Shell }) {
             soonDates={print.soonDates}
             dayLabel={print.dayLabel}
             onClose={print.onClose}
+          />
+        </Suspense>
+      )}
+      {favorites.open && (
+        <Suspense fallback={null}>
+          <FavoritesDialog
+            sessions={favorites.sessions}
+            dayLabel={favorites.dayLabel}
+            onClose={favorites.onClose}
+            onShowGroup={favorites.onShowGroup}
           />
         </Suspense>
       )}

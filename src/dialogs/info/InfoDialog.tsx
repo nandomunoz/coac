@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { FallaLogo } from "../../components/ui/FallaLogo";
 import { CloseIcon } from "../../components/ui/icons";
 import { afterDialogExit } from "../../lib/motion";
@@ -14,20 +14,29 @@ export function InfoDialog({
   title,
   titleId,
   onClose,
+  dialogRef: externalRef,
   children,
 }: {
   title: string;
   titleId: string;
   onClose: () => void;
+  /** Para cerrarlo desde dentro (p. ej. «Ver en el programa» de las favoritas). */
+  dialogRef?: RefObject<HTMLDialogElement>;
   children: ReactNode;
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const ownRef = useRef<HTMLDialogElement>(null);
+  const dialogRef = externalRef ?? ownRef;
+  // El modal se abre una sola vez: `onClose` puede cambiar sin volver a abrirlo
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     dialog.showModal();
-    const close = () => afterDialogExit(dialog, onClose);
+    const close = () => afterDialogExit(dialog, () => onCloseRef.current());
     const backdrop = (event: MouseEvent) => {
       if (event.target === dialog) dialog.close();
     };
@@ -37,7 +46,7 @@ export function InfoDialog({
       dialog.removeEventListener("close", close);
       dialog.removeEventListener("click", backdrop);
     };
-  }, [onClose]);
+  }, [dialogRef]);
 
   return (
     <dialog ref={dialogRef} className="coac-info" aria-labelledby={titleId}>

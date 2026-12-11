@@ -27,7 +27,9 @@ import {
   PlayIcon,
   PrinterIcon,
   SearchIcon,
+  StarIcon,
 } from "../components/ui/icons";
+import { toggleFavorite, useFavorites } from "../hooks/useFavorites";
 import {
   formatSessionTitleDate,
   formatShortDate,
@@ -82,6 +84,8 @@ const Slot = memo(function Slot({
   stage,
   present,
   liveProgress,
+  favorite,
+  onToggleFavorite,
 }: {
   group: PerformanceView["group"];
   estimatedTime: string;
@@ -89,6 +93,9 @@ const Slot = memo(function Slot({
   /** Si es la sesión de hoy (las demás no llevan «Ya actuó» ni «A continuación»). */
   present: boolean;
   liveProgress: number;
+  /** Si está en las favoritas (la estrella va rellena). */
+  favorite: boolean;
+  onToggleFavorite: (group: PerformanceView["group"]) => void;
 }) {
   const isLive = stage === "live";
   const endTime = addMinutes(estimatedTime, SEASON.minutesPerGroup);
@@ -133,6 +140,17 @@ const Slot = memo(function Slot({
         </p>
         <h3 className="coac-app__name">{group.nombre}</h3>
         <p className="coac-app__author">{group.autor}</p>
+        {/* La estrella va arriba a la derecha de la tarjeta (el CSS la coloca) */}
+        <button
+          type="button"
+          className="coac-app__fav"
+          aria-pressed={favorite}
+          title={favorite ? "Quitar de favoritas" : "Guardar en favoritas"}
+          onClick={() => onToggleFavorite(group)}
+        >
+          <StarIcon />
+          <span className="coac-sr-only">Favorita: {group.nombre}</span>
+        </button>
         {group.previous && (
           // El icono es parte del enlace al vídeo (su ::after cubre toda la fila)
           <p className="coac-app__previous-row" data-link={"name" in group.previous || undefined}>
@@ -575,6 +593,8 @@ export default function App({
     if (restoreSearchFocus) inputRef.current?.focus({ preventScroll: true });
   }, [restoreSearchFocus]);
 
+  const favorites = useFavorites();
+
   const clearTerm = () => {
     p.setTerm("");
     inputRef.current?.focus();
@@ -589,6 +609,15 @@ export default function App({
     setAnnouncement(text);
     if (clearAfter) clearTimer.current = setTimeout(() => setAnnouncement(""), clearAfter);
   }, []);
+
+  // Guardar o quitar una favorita se dice por la región viva (la estrella solo cambia de relleno)
+  const onToggleFavorite = useCallback(
+    (group: PerformanceView["group"]) => {
+      const saved = toggleFavorite(group.id);
+      announce(`${group.nombre}: ${saved ? "guardada en favoritas" : "quitada de favoritas"}`, 4000);
+    },
+    [announce],
+  );
 
   // Al escribir se espera a que pare (500 ms): un anuncio por palabra, no por tecla
   const previousMode = useRef(p.mode);
@@ -736,6 +765,16 @@ export default function App({
       <button type="button" className="coac-app__action" onClick={goToToday} title="Sesión de hoy">
         <CalendarIcon />
         <span className="coac-app__action-label">Sesión de hoy</span>
+      </button>
+      <button type="button" className="coac-app__action" title="Favoritas" {...shell.favoritesButton}>
+        <StarIcon />
+        <span className="coac-app__action-label">Favoritas</span>
+        {favorites.size > 0 && (
+          <span className="coac-app__action-count">
+            {favorites.size}
+            <span className="coac-sr-only"> guardadas</span>
+          </span>
+        )}
       </button>
       <a
         className="coac-app__action"
@@ -1120,6 +1159,8 @@ export default function App({
                             stage={stage}
                             present={session.status === "present"}
                             liveProgress={stage === "live" ? p.liveProgress : 0}
+                            favorite={favorites.has(performance.group.id)}
+                            onToggleFavorite={onToggleFavorite}
                           />
                         );
                       })}
@@ -1243,7 +1284,7 @@ export default function App({
           {/* Créditos: lo último del pie, sin pasar por debajo del botón del modo de color */}
           <p className="coac-app__footer-credits">
             Hecho con{" "}
-            <a className="coac-app__footer-link" href="https://github.com/nandomunoz/luz">
+            <a className="coac-app__footer-link" href="https://luzds.com/">
               Luz
             </a>{" "}
             por{" "}

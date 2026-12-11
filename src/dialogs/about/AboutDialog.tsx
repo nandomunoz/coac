@@ -23,8 +23,8 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
 
       <InfoSection title="Quién lo hace">
         <p>
-          La idea, el diseño y el código son de <a href="https://nandomunoz.com/">Nando Muñoz</a>,
-          aficionado al Carnaval de Cádiz. Es un proyecto personal, hecho por gusto y en abierto.
+          La idea, el diseño y el código son de <a href="https://nandomunoz.com/">Nando Muñoz</a>, aficionado
+          al Carnaval de Cádiz. Es un proyecto personal, hecho por gusto y en abierto.
         </p>
       </InfoSection>
 
