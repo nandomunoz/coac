@@ -1,7 +1,7 @@
 // Comprueba el HTML prerenderizado de dist/index.html (ver vite-plugin-seo.ts):
 // que la página se lee completa sin JavaScript y que no lleva nada que cambie por
 // horas. Se ejecuta tras el build: `pnpm run check:prerender`.
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 
 // Por defecto dist/index.html; otra carpeta de salida se pasa como argumento.
 const html = readFileSync(process.argv[2] ?? new URL("../dist/index.html", import.meta.url), "utf8");
@@ -100,6 +100,19 @@ check(
   ldStart > rootEnd && html.indexOf('"@type":"Event"', ldStart) > 0,
   "el JSON-LD tiene que ir al final del body",
 );
+
+// Cada archivo que un chunk pide al cargarse (import() y su CSS) tiene que estar
+// en dist/: un 404 aborta el import() entero (así fallaron las descargas de
+// «Imprime tu horario» cuando se borraba el CSS que va en línea).
+const assets = new URL("../dist/assets/", import.meta.url);
+for (const name of readdirSync(assets).filter((f) => f.endsWith(".js"))) {
+  const code = readFileSync(new URL(name, assets), "utf8");
+  for (const [, ref] of code.matchAll(/"(assets\/[\w.-]+\.(?:js|css))"/g))
+    check(
+      existsSync(new URL(`../dist/${ref}`, import.meta.url)),
+      `${name} pide ${ref}, que no está en dist/`,
+    );
+}
 
 if (errors.length > 0) {
   console.error(`check:prerender: ${errors.length} fallo(s)\n - ${errors.join("\n - ")}`);

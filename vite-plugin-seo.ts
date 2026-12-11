@@ -188,6 +188,9 @@ export default function seoPlugin(): Plugin[] {
 
   // El CSS bloquea el primer pintado: en línea se ahorra un viaje de red.
   // Solo en build; en dev no hay bundle y Vite inyecta los estilos.
+  // El archivo .css se queda en dist/ aunque no se enlace: los chunks diferidos
+  // (las descargas de «Imprime tu horario») lo declaran como dependencia, y un
+  // 404 hace que Vite aborte el import() entero. check:prerender lo vigila.
   const inlineCss: Plugin = {
     name: "coac-inline-css",
     enforce: "post",
@@ -203,7 +206,6 @@ export default function seoPlugin(): Plugin[] {
             if (asset?.type !== "asset") return tag;
             // Un "</style" dentro del CSS cerraría la etiqueta antes de tiempo.
             const css = String(asset.source).trim().replaceAll("</style", "<\\/style");
-            delete bundle[fileName];
             return `<style>${css}</style>`;
           },
         );
