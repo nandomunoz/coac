@@ -928,6 +928,12 @@ export default function App({
         </aside>
 
         {renderActions("rail")}
+
+        {/* El juego, discreto, al pie de la columna (solo escritorio) */}
+        <button type="button" className="coac-app__game" data-place="rail" {...shell.gameButton}>
+          <PlayIcon inline />
+          Si haces clic aquí, eres un jartible del Carnaval
+        </button>
       </div>
 
       <div className="coac-app__body">
@@ -1281,6 +1287,11 @@ export default function App({
             </a>
             .
           </p>
+          {/* El juego, discreto: en móvil aquí; en escritorio, al pie de la columna */}
+          <button type="button" className="coac-app__game" data-place="footer" {...shell.gameButton}>
+            <PlayIcon inline />
+            Si haces clic aquí, eres un jartible del Carnaval
+          </button>
           {/* Créditos: lo último del pie, sin pasar por debajo del botón del modo de color */}
           <p className="coac-app__footer-credits">
             Hecho con{" "}

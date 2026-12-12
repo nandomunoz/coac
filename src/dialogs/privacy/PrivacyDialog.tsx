@@ -96,6 +96,11 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
           ellas, valen sus normas de privacidad, no las nuestras. Si no los pulsas, esas webs no se enteran de
           nada.
         </p>
+        <p>
+          El botón «eres un jartible del Carnaval», en el pie, abre Street Cai, un juego de Nando Muñoz que
+          está en su web, nandomunoz.com. El juego solo se carga si pulsas ese botón. Entonces esa web recibe
+          la dirección de tu conexión, como cualquier web que visitas.
+        </p>
       </InfoSection>
 
       <InfoSection title="Imprimir o descargar tu horario">
@@ -136,7 +141,7 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
           Si algún día la web cambia (por ejemplo, para contar las visitas), lo pondremos aquí antes y te
           volveremos a avisar.
         </p>
-        <p className="coac-info__note">Última actualización: 10 de diciembre de 2026.</p>
+        <p className="coac-info__note">Última actualización: 12 de diciembre de 2026.</p>
       </InfoSection>
     </InfoDialog>
   );

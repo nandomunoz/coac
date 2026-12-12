@@ -7,15 +7,16 @@ const PrintSchedule = lazy(() => import("../dialogs/print/PrintSchedule"));
 const AboutDialog = lazy(() => import("../dialogs/about/AboutDialog"));
 const PrivacyDialog = lazy(() => import("../dialogs/privacy/PrivacyDialog"));
 const FavoritesDialog = lazy(() => import("../dialogs/favorites/FavoritesDialog"));
+const GameDialog = lazy(() => import("../dialogs/game/GameDialog"));
 
 /**
- * Modales abiertos (imprimir, favoritas, «Quiénes somos», privacidad) y aviso de
+ * Modales abiertos (imprimir, favoritas, «Quiénes somos», privacidad, el juego) y aviso de
  * privacidad de la app. Heredan los tokens `--coac-app-*` (`bg`, `card`,
  * `text`, `muted`, `line`, `primary`, `on-primary`, `soft`) del elemento raíz
  * de la app: se pinta una vez, dentro de él.
  */
 export function AppDialogs({ shell }: { shell: Shell }) {
-  const { print, about, privacy, favorites } = shell.dialogs;
+  const { print, about, privacy, favorites, game } = shell.dialogs;
   return (
     <>
       {print.open && (
@@ -41,6 +42,11 @@ export function AppDialogs({ shell }: { shell: Shell }) {
       {about.open && (
         <Suspense fallback={null}>
           <AboutDialog onClose={about.onClose} />
+        </Suspense>
+      )}
+      {game.open && (
+        <Suspense fallback={null}>
+          <GameDialog onClose={game.onClose} />
         </Suspense>
       )}
       {privacy.open && (

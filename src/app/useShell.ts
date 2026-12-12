@@ -6,6 +6,7 @@ const loadPrint = () => import("../dialogs/print/PrintSchedule");
 const loadAbout = () => import("../dialogs/about/AboutDialog");
 const loadPrivacy = () => import("../dialogs/privacy/PrivacyDialog");
 const loadFavorites = () => import("../dialogs/favorites/FavoritesDialog");
+const loadGame = () => import("../dialogs/game/GameDialog");
 
 export const HOME_URL = import.meta.env.BASE_URL;
 
@@ -38,10 +39,12 @@ export function useShell(p: ReturnType<typeof useProgramme>) {
   const [printLoading, setPrintLoading] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [favoritesOpen, setFavoritesOpen] = useState(false);
+  const [gameOpen, setGameOpen] = useState(false);
   const { privacyOpen, openPrivacy, closePrivacy } = usePrivacyRoute();
   const closePrint = useCallback(() => setPrintOpen(false), []);
   const closeAbout = useCallback(() => setAboutOpen(false), []);
   const closeFavorites = useCallback(() => setFavoritesOpen(false), []);
+  const closeGame = useCallback(() => setGameOpen(false), []);
 
   // Botón «Hoy y mañana» del modal de imprimir (o las dos próximas). Al abrir van todas.
   const printSoon = (() => {
@@ -99,6 +102,13 @@ export function useShell(p: ReturnType<typeof useProgramme>) {
       onFocus: loadAbout,
       onClick: () => setAboutOpen(true),
     },
+    /** Props del botón del juego del pie («eres un jartible del Carnaval»). */
+    gameButton: {
+      "aria-haspopup": "dialog" as const,
+      onPointerEnter: loadGame,
+      onFocus: loadGame,
+      onClick: () => setGameOpen(true),
+    },
     /** Props del acceso «Favoritas». */
     favoritesButton: {
       "aria-haspopup": "dialog" as const,
@@ -118,6 +128,7 @@ export function useShell(p: ReturnType<typeof useProgramme>) {
         onClose: closePrint,
       },
       about: { open: aboutOpen, onClose: closeAbout },
+      game: { open: gameOpen, onClose: closeGame },
       favorites: {
         open: favoritesOpen,
         sessions: p.all,

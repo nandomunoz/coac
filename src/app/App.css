@@ -1795,6 +1795,37 @@ a.coac-app__previous:focus-visible::after {
   text-underline-offset: 0.2em;
 }
 
+/* El juego: un guiño discreto, texto pequeño en gris con un icono. En móvil va
+   en el pie, antes de los créditos; en escritorio, al pie de la columna fija */
+.coac-app .coac-app__game {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--luz-space-2xs);
+  justify-self: start;
+  min-block-size: 2.75rem;
+  color: var(--coac-app-muted);
+  font-size: var(--luz-text-sm);
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.coac-app .coac-app__game:hover {
+  text-decoration-color: currentColor;
+}
+
+.coac-app__game svg {
+  flex: none;
+}
+
+.coac-app .coac-app__game[data-place="rail"] {
+  display: none;
+}
+
 /* Aviso legal: una franja aparte al final, separada por una línea fina; «Web no
    oficial» resalta en tinta */
 .coac-app__footer-disclaimer {
@@ -1836,6 +1867,7 @@ a.coac-app__previous:focus-visible::after {
       "phases phases"
       "promise aside"
       "legal legal"
+      "game game"
       "credits credits";
     column-gap: var(--luz-space-xl);
   }
@@ -1873,6 +1905,10 @@ a.coac-app__previous:focus-visible::after {
   .coac-app__footer-disclaimer {
     grid-area: legal;
   }
+
+  .coac-app .coac-app__game[data-place="footer"] {
+    grid-area: game;
+  }
 }
 
 /* ---- Escritorio: columna fija a la izquierda y el programa al lado ---- */
@@ -1882,6 +1918,16 @@ a.coac-app__previous:focus-visible::after {
     display: grid;
     grid-template-columns: 26rem minmax(0, 1fr);
     align-items: start;
+  }
+
+  .coac-app .coac-app__game[data-place="rail"] {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+
+  .coac-app .coac-app__game[data-place="footer"] {
+    display: none;
   }
 
   .coac-app__rail {
