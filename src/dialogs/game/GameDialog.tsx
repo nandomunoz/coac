@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { FallaLogo } from "../../components/ui/FallaLogo";
 import { CloseIcon } from "../../components/ui/icons";
 import { afterDialogExit } from "../../lib/motion";
 import "../dialog-motion.css";
@@ -23,11 +22,11 @@ function useOrientation() {
 }
 
 /**
- * «Eres un jartible del Carnaval»: el juego a toda la pantalla, con un borde fino
- * y la X siempre a la vista. En vertical la barra va arriba; en horizontal, en
- * una columna a la derecha, para que el juego aproveche el alto. El iframe solo
- * se carga al abrir el modal. Escape (fuera del juego), la X y «Atrás» del
- * dialog nativo lo cierran.
+ * «Eres un jartible del Carnaval»: el juego a toda la pantalla, sin bordes y
+ * con solo la X. En vertical la X va arriba, en su propia franja; en horizontal,
+ * en una columna estrecha a la derecha, para no tapar los botones del juego
+ * (pantalla completa, sonido…), que van arriba a la derecha. El iframe solo se
+ * carga al abrir el modal. La X y Escape (fuera del juego) lo cierran.
  */
 export default function GameDialog({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -50,8 +49,7 @@ export default function GameDialog({ onClose }: { onClose: () => void }) {
   return (
     <dialog ref={dialogRef} className="coac-game" data-orientation={orientation} aria-labelledby="game-title">
       <div className="coac-game__bar">
-        <FallaLogo className="coac-game__logo" />
-        <h2 id="game-title" className="coac-game__title">
+        <h2 id="game-title" className="coac-sr-only">
           Street Cai
         </h2>
         <button type="button" className="coac-game__close" onClick={() => dialogRef.current?.close()}>

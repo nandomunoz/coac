@@ -1,8 +1,9 @@
 /*
- * El juego (Street Cai) a toda la pantalla, con un borde fino alrededor. Va
- * dentro de .coac-app (usa --coac-app-*). En vertical, la barra con la X va
- * arriba; en horizontal, en una columna a la derecha, para dejarle el alto al
- * juego. La X tiene siempre 2,75 rem y se ve en todo momento.
+ * El juego (Street Cai) a toda la pantalla, sin bordes: solo el juego y la X.
+ * Va dentro de .coac-app (usa --coac-app-*). En vertical, la X va arriba en su
+ * franja, con margen; en horizontal, en una columna a la derecha, fuera del
+ * juego, para no tapar sus botones (el de pantalla completa va arriba a la
+ * derecha). La X tiene siempre 2,75 rem y se ve en todo momento.
  */
 .coac-game {
   inline-size: 100%;
@@ -10,10 +11,8 @@
   block-size: 100dvh;
   max-block-size: 100dvh;
   margin: 0;
-  padding: max(var(--luz-space-2xs), env(safe-area-inset-top, 0px))
-    max(var(--luz-space-2xs), env(safe-area-inset-right, 0px))
-    max(var(--luz-space-2xs), env(safe-area-inset-bottom, 0px))
-    max(var(--luz-space-2xs), env(safe-area-inset-left, 0px));
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
   border: 0;
   background: var(--coac-app-bg);
   color: var(--coac-app-text);
@@ -23,35 +22,17 @@
 .coac-game[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--luz-space-2xs);
 }
 
 .coac-game::backdrop {
   background: rgb(0 0 0 / 0.6);
 }
 
+/* Vertical: franja arriba con la X a la derecha */
 .coac-game__bar {
   display: flex;
-  align-items: center;
-  gap: var(--luz-space-sm);
-  padding-inline: var(--luz-space-xs) 0;
-}
-
-.coac-game__logo {
-  flex: none;
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
-  color: var(--coac-app-primary);
-}
-
-.coac-game__title {
-  flex: 1;
-  margin: 0;
-  color: var(--coac-app-text);
-  font-family: inherit;
-  font-size: var(--luz-text-base);
-  font-weight: 800;
-  line-height: 1.5rem;
+  justify-content: flex-end;
+  padding: var(--luz-space-sm) var(--luz-space-sm) var(--luz-space-xs);
 }
 
 .coac-app .coac-game__close {
@@ -60,9 +41,8 @@
   place-items: center;
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border: 1px solid var(--coac-app-line);
-  border-radius: var(--coac-app-radius);
-  background: var(--coac-app-card);
+  border: 1px solid transparent;
+  border-radius: 50%;
   color: var(--coac-app-text);
 }
 
@@ -70,14 +50,11 @@
   border-color: var(--coac-app-muted);
 }
 
-/* El borde fino: el juego nunca toca el canto de la pantalla */
+/* Luz separa los hijos de un <dialog> (dialog > * + *): aquí, juego pegado */
 .coac-game__frame {
+  margin: 0;
   min-inline-size: 0;
   min-block-size: 0;
-  border: 1px solid var(--coac-app-line);
-  border-radius: var(--coac-app-radius);
-  background: var(--coac-app-card);
-  overflow: hidden;
 }
 
 .coac-game__iframe {
@@ -87,37 +64,20 @@
   border: 0;
 }
 
-/* Horizontal: la barra pasa a ser una columna estrecha a la derecha (la X arriba) */
+/* Horizontal: la X en una columna estrecha a la derecha, arriba, fuera del juego */
 .coac-game[open][data-orientation="landscape"] {
   grid-template-rows: minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .coac-game[data-orientation="landscape"] .coac-game__bar {
-  flex-direction: column-reverse;
-  justify-content: flex-end;
   grid-column: 2;
   grid-row: 1;
-  padding: 0;
+  align-items: flex-start;
+  padding: var(--luz-space-sm) var(--luz-space-xs);
 }
 
 .coac-game[data-orientation="landscape"] .coac-game__frame {
   grid-column: 1;
   grid-row: 1;
-}
-
-/* En la columna el título no cabe: se queda para el lector de pantalla */
-.coac-game[data-orientation="landscape"] .coac-game__title {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@media (min-width: 48rem) {
-  .coac-game {
-    padding: var(--luz-space-sm);
-  }
 }
