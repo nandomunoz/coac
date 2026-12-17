@@ -47,7 +47,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "^8",
     "vite": "^7.3.7",
-    "vitest": "^3"
+    "vitest": "^4.1.12"
   },
   "description": "Horario de las sesiones del COAC",
   "keywords": [
