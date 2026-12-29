@@ -140,6 +140,10 @@ derivan directamente de las claves del JSON.
 Las temporadas pasadas se archivan en ramas (`2025_COAC_PRE`, `coac2024`…).
 Más contexto del proyecto, reglas y decisiones en [AGENTS.md](AGENTS.md).
 
+## Apoya el proyecto
+
+Este proyecto es gratuito y lo mantengo en mi tiempo libre. Si te resulta útil, puedes apoyarlo en [GitHub Sponsors](https://github.com/sponsors/nandomunoz).
+
 ## Licencias
 
 - **Código** (`src/`, `scripts/`, `tests/` y la configuración): [MIT](./LICENSE).
