@@ -15,6 +15,17 @@ export const SITE = {
 } as const;
 
 /**
+ * Cloudflare Web Analytics: cuenta visitas sin cookies ni nada guardado en el
+ * navegador. El token es público (va en el HTML). Lo mete `vite-plugin-seo.ts` solo en
+ * el build de producción. `spa: false` evita que abrir `#privacidad` cuente como otra visita.
+ * Si cambia, revisa la página de privacidad y `PRIVACY_VERSION`.
+ */
+export const ANALYTICS = {
+  src: "https://static.cloudflareinsights.com/beacon.min.js",
+  beacon: { token: "149b40ba71c84ee2b5ae4bf952ceee79", spa: false },
+} as const;
+
+/**
  * Correo para que los autores pidan retirar o corregir su nombre (RGPD). Mejor
  * un alias exclusivo de la web. Mientras esté vacío, los textos remiten a X y a
  * GitHub; al rellenarlo, aparece solo en la privacidad y en «Quiénes somos».

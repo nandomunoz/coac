@@ -5,6 +5,7 @@ const AUTHOR_URL = "https://nandomunoz.com/";
 const REPO_URL = "https://github.com/nandomunoz/coac";
 const GITHUB_PRIVACY_URL =
   "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement";
+const CLOUDFLARE_PRIVACY_URL = "https://www.cloudflare.com/privacypolicy/";
 const AEPD_URL = "https://www.aepd.es";
 
 /**
@@ -20,8 +21,8 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
         <ul className="coac-info__summary">
           <li>No usamos cookies.</li>
           <li>No te pedimos tu nombre, tu correo ni ningún otro dato.</li>
-          <li>No sabemos quién eres ni qué miras.</li>
-          <li>No hay anuncios ni nadie contando las visitas.</li>
+          <li>Contamos las visitas, pero no sabemos quién eres.</li>
+          <li>No hay anuncios.</li>
         </ul>
       </InfoSection>
 
@@ -46,6 +47,34 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
         <p>
           Puedes borrarlos cuando quieras. En los ajustes del navegador, busca la opción de borrar los datos
           de las webs.
+        </p>
+      </InfoSection>
+
+      <InfoSection title="Cómo contamos las visitas">
+        <p>
+          Queremos saber si la web sirve y si funciona bien. Para eso usamos una herramienta de Cloudflare,
+          una empresa de internet. No usa cookies, no guarda nada en tu aparato y no te sigue por otras webs.
+        </p>
+        <p>Cuando entras, Cloudflare recibe:</p>
+        <ul>
+          <li>Qué página has abierto y desde qué web has llegado.</li>
+          <li>Qué navegador y qué tipo de aparato usas (móvil u ordenador, por ejemplo).</li>
+          <li>Cuánto tarda la web en cargar.</li>
+          <li>La dirección de tu conexión a internet (dirección IP), que da una idea del país.</li>
+        </ul>
+        <p>
+          Nosotros solo vemos números sumados, como cuántas visitas hay al día o desde qué países. No vemos tu
+          dirección IP ni podemos saber quién eres. Tampoco se envía lo que buscas ni tus favoritas. Podemos
+          consultar esos números durante unos seis meses.
+        </p>
+        <p>
+          La ley nos deja hacerlo porque tenemos un motivo razonable, mejorar la web, y te afecta muy poco (se
+          llama interés legítimo). Si no quieres que se cuente tu visita, puedes usar un bloqueador en tu
+          navegador: la web funciona igual.
+        </p>
+        <p>
+          Cloudflare es una empresa de Estados Unidos. Si quieres saber más, lee la{" "}
+          <a href={CLOUDFLARE_PRIVACY_URL}>privacidad de Cloudflare</a>.
         </p>
       </InfoSection>
 
@@ -126,9 +155,10 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
 
       <InfoSection title="Tus derechos">
         <p>
-          La ley te deja saber qué datos tuyos se guardan, corregirlos y pedir que se borren. De ti, como
-          visitante, no guardamos nada. Si eres autor o autora y apareces en el programa, mira el apartado
-          «Nombres de agrupaciones y autores».
+          La ley te deja saber qué datos tuyos se guardan, corregirlos, pedir que se borren y oponerte a que
+          se usen. De ti, como visitante, no tenemos ningún dato que diga quién eres: solo el número total de
+          visitas. Si eres autor o autora y apareces en el programa, mira el apartado «Nombres de agrupaciones
+          y autores».
         </p>
         <p>
           Si aun así crees que algo no está bien, puedes reclamar a la{" "}
@@ -138,10 +168,10 @@ export default function PrivacyDialog({ onClose }: { onClose: () => void }) {
 
       <InfoSection title="Si algo cambia">
         <p>
-          Si algún día la web cambia (por ejemplo, para contar las visitas), lo pondremos aquí antes y te
-          volveremos a avisar.
+          Si algún día la web cambia y eso afecta a tus datos, lo pondremos aquí y te volveremos a avisar. El
+          último cambio: ahora contamos las visitas, sin cookies.
         </p>
-        <p className="coac-info__note">Última actualización: 12 de diciembre de 2026.</p>
+        <p className="coac-info__note">Última actualización: 29 de diciembre de 2026.</p>
       </InfoSection>
     </InfoDialog>
   );

@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { createServer, type Plugin, type ResolvedConfig } from "vite";
 import { SEASON, rawSessions, scheduleConfig, sessions } from "./src/config/season";
-import { SITE } from "./src/config/site";
+import { ANALYTICS, SITE } from "./src/config/site";
 import { getSessionStart } from "./src/domain/schedule";
 import { validateSessions } from "./src/domain/validate";
 import {
@@ -159,6 +159,10 @@ export default function seoPlugin(): Plugin[] {
           "</body>",
           `  <script type="application/ld+json">${buildJsonLd()}</script>\n  </body>`,
         );
+        // Analítica: solo en la web publicada, ni en desarrollo ni en los tests (e2e)
+        if (prerendered && config.mode === "production") {
+          result = result.replace("</body>", `  ${analyticsTag()}\n  </body>`);
+        }
         // En desarrollo #root va vacío (Vite sirve el módulo y React pinta); en el build,
         // la app entera
         if (prerendered) {
@@ -214,6 +218,10 @@ export default function seoPlugin(): Plugin[] {
   };
 
   return [seo, inlineCss];
+}
+
+function analyticsTag(): string {
+  return `<script type="module" src="${ANALYTICS.src}" data-cf-beacon='${JSON.stringify(ANALYTICS.beacon)}'></script>`;
 }
 
 function escapeHtml(value: string): string {

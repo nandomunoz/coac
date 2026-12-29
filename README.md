@@ -38,7 +38,8 @@ web lo convierte en una página que se abre en el móvil y dice, de un vistazo:
 - cuánto falta para la próxima sesión, si hoy no hay.
 
 Es una web estática, sin cuentas, sin cookies y sin servidor: se abre, se mira y
-se cierra.
+se cierra. Las visitas se cuentan con Cloudflare Web Analytics, que no usa cookies ni
+guarda nada en el navegador.
 
 ## Funciones
 

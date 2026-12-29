@@ -145,12 +145,14 @@ fachada de `FallaLogo` con los colores de la cabecera en modo claro.
   faltan y al final las que ya actuaron; lógica en `domain/favorites.ts`). En el
   prerender no hay ninguna. Los ids dependen del año y del autor: las guardadas que
   no cantan en la fase se ofrecen para quitar.
-- **Privacidad**: la web no usa cookies, analítica ni recursos de terceros, así
-  que no pide consentimiento. Una franja fina y discreta abajo del todo (sin
+- **Privacidad**: la web no usa cookies y su único recurso de terceros es Cloudflare
+  Web Analytics (`ANALYTICS` en `site.ts`; `vite-plugin-seo.ts` lo mete al final del
+  `<body>` solo en el build de producción, no en desarrollo ni en `e2e`). No guarda nada
+  en el navegador, así que no se pide consentimiento. Una franja fina y discreta abajo del todo (sin
   bloquear, se cierra con «Lo entiendo») lo cuenta una vez y enlaza a la página de privacidad (modal en `#privacidad`,
   se puede enlazar y «Atrás» la cierra). Los dos textos se escriben para que
   los entienda cualquiera, de 15 a 90 años: frases cortas y sin tecnicismos.
-  Si se añade algo que guarde o envíe datos (estadísticas, un vídeo embebido,
+  Si se añade algo que guarde o envíe datos (otras estadísticas, un vídeo embebido,
   una fuente de un CDN), se actualiza la página y `PRIVACY_VERSION`, y el
   aviso vuelve a salir.
 
@@ -295,6 +297,6 @@ agrupaciones **en orden de actuación**.
   siguiente (también de madrugada). Sin agrupación en directo y con sesión por
   venir siempre hay cuenta atrás. Las cifras ruedan (sin opacidad intermedia),
   van `aria-hidden` y el texto accesible cambia solo por minutos. La app no usa
-  fuentes web ni hace ninguna petición a terceros.
+  fuentes web ni hace peticiones a terceros, salvo la analítica de Cloudflare.
 - Las horas de la UI son estimaciones (`SEASON.minutesPerGroup` por
   agrupación, actuación + montaje).
