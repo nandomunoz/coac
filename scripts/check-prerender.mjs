@@ -101,6 +101,11 @@ check(
   "el JSON-LD tiene que ir al final del body",
 );
 
+check(
+  count(/<script[^>]*data-cf-beacon=/g, html) === 1 && html.indexOf("data-cf-beacon") > ldStart,
+  "la analítica de Cloudflare tiene que ir una sola vez, al final del body",
+);
+
 // Cada archivo que un chunk pide al cargarse (import() y su CSS) tiene que estar
 // en dist/: un 404 aborta el import() entero (así fallaron las descargas de
 // «Imprime tu horario» cuando se borraba el CSS que va en línea).

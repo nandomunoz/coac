@@ -19,9 +19,9 @@ function alreadySeen() {
 }
 
 /**
- * Aviso de privacidad. La web no usa cookies ni recoge datos, así que no pide
- * permiso: solo lo cuenta una vez, en palabras sencillas, y enlaza a la página
- * de privacidad. Es una franja fina abajo del todo, que no bloquea la página;
+ * Aviso de privacidad. La web no usa cookies y cuenta las visitas sin guardar
+ * nada en el navegador, así que no pide permiso: solo lo explica una vez, en
+ * palabras sencillas, y enlaza a la página de privacidad. Es una franja fina abajo del todo, que no bloquea la página;
  * «Lo entiendo» la cierra para siempre (hasta que cambie la política).
  */
 export function PrivacyNotice({
@@ -90,7 +90,7 @@ export function PrivacyNotice({
   return (
     <aside ref={ref} className="coac-privacy-notice" aria-label="Aviso de privacidad">
       <p className="coac-privacy-notice__text">
-        <strong>Aquí no hay cookies.</strong> Esta web no sabe quién eres: solo recuerda cómo prefieres verla.
+        <strong>Aquí no hay cookies.</strong> Contamos las visitas, pero sin saber quién eres.
       </p>
       <div className="coac-privacy-notice__actions">
         <a className="coac-privacy-notice__more" href={PRIVACY_HASH} onClick={onOpenPrivacy}>

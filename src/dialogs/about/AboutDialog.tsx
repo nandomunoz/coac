@@ -18,7 +18,10 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
           que se abre en el móvil y se entiende de un vistazo: la sesión de hoy, las que vienen, quién está
           actuando y a qué hora aproximada sale cada agrupación.
         </p>
-        <p>Es una web estática: sin cuentas, sin cookies y sin servidor. Se abre, se mira y se cierra.</p>
+        <p>
+          Es una web estática: sin cuentas, sin cookies y sin servidor. Se abre, se mira y se cierra. Solo
+          contamos las visitas, sin saber quién eres.
+        </p>
       </InfoSection>
 
       <InfoSection title="Quién lo hace">
